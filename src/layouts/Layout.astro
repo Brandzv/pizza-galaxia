@@ -1,7 +1,7 @@
 ---
 interface Props {
-    title: string;
-    description: string;
+	title: string;
+	description: string;
 }
 
 const { title, description } = Astro.props;
@@ -13,45 +13,54 @@ import Footer from "@components/Footer.astro";
 
 <!doctype html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="title" content="Pizza Galaxia" />
-        <meta name="description" content={description} />
-        <meta name="viewport" content="width=device-width" />
-        <link rel="icon" type="image/png" href="/favicon.png" />
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="title" content="Pizza Galaxia" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
 
-        <title>{title}</title>
+		<title>{title}</title>
 
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://pizza-galaxia.vercel.app/" />
-        <meta property="og:title" content="Pizza Galaxia" />
-        <meta property="og:description" content="Disfruta de las mejores pizzas hechas con ingredientes frescos y de calidad. En Pizza Galaxia, cada pizza es una delicia. Ven a probar nuestras especialidades en un ambiente acogedor o haz tu pedido en línea para disfrutar en casa. ¡La experiencia perfecta te espera!" />
-        <meta property="og:image" content="/openGraph_Image.jpg" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://pizza-galaxia.vercel.app/" />
+		<meta property="og:title" content="Pizza Galaxia" />
+		<meta
+			property="og:description"
+			content="Disfruta de las mejores pizzas hechas con ingredientes frescos y de calidad. En Pizza Galaxia, cada pizza es una delicia. Ven a probar nuestras especialidades en un ambiente acogedor o haz tu pedido en línea para disfrutar en casa. ¡La experiencia perfecta te espera!"
+		/>
+		<meta property="og:image" content="/openGraph_Image.jpg" />
 
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://pizza-galaxia.vercel.app/" />
-        <meta property="twitter:title" content="Pizza Galaxia" />
-        <meta property="twitter:description" content="Disfruta de las mejores pizzas hechas con ingredientes frescos y de calidad. En Pizza Galaxia, cada pizza es una delicia. Ven a probar nuestras especialidades en un ambiente acogedor o haz tu pedido en línea para disfrutar en casa. ¡La experiencia perfecta te espera!" />
-        <meta property="twitter:image" content="/openGraph_Image.jpg" />
-    </head>
-    <body>
-        <Background />
-        <Header />
-        <slot />
-        <Footer />
-    </body>
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta
+			property="twitter:url"
+			content="https://pizza-galaxia.vercel.app/"
+		/>
+		<meta property="twitter:title" content="Pizza Galaxia" />
+		<meta
+			property="twitter:description"
+			content="Disfruta de las mejores pizzas hechas con ingredientes frescos y de calidad. En Pizza Galaxia, cada pizza es una delicia. Ven a probar nuestras especialidades en un ambiente acogedor o haz tu pedido en línea para disfrutar en casa. ¡La experiencia perfecta te espera!"
+		/>
+		<meta property="twitter:image" content="/openGraph_Image.jpg" />
+	</head>
+	<body>
+		<Header />
+		<Background />
+		<slot />
+		<Footer />
+	</body>
 </html>
 <style is:global>
-    html {
-        font-family: system-ui, sans-serif;
-        background: #0a0a0a;
-        color-scheme: dark light;
-    }
-    body {
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-        min-height: 100vh;
-        min-width: auto;
-    }
+	html {
+		font-family: system-ui, sans-serif;
+		background: #0a0a0a;
+		color-scheme: dark light;
+	}
+	body {
+		display: flex;
+		align-items: center;
+		flex-direction: column;
+		min-height: 100vh;
+		min-width: auto;
+	}
 </style>
