@@ -1,16 +1,41 @@
 ---
 import SectionContainer from "@components/SectionContainer.astro";
+import Button from "@components/Button.astro";
+import Planet from "@icons/Planet.astro";
+import Adjustments from "@icons/Adjustments.astro";
 ---
 
-<SectionContainer id="PedirOnline" classname="flex items-center justify-center pt-20 md:pt-16 px-4 sm:px-8 lg:px-16">
-    <div class="relative w-full max-w-xl sm:max-w-2xl lg:max-w-3xl h-auto bg-gray-800 flex flex-col items-center justify-center rounded-lg shadow-lg p-6 sm:p-8 lg:p-10">
-        <div class="flex flex-col sm:flex-row items-center justify-center text-center sm:text-left space-y-4 sm:space-y-0 sm:space-x-4">
-            <h2 class="text-lg sm:text-xl lg:text-2xl font-bold">Realiza tu pedido</h2>
-            <div class="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-3">
-                <a href="/location" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded inline-block">Entrega a domicilio</a>
-                <span class="text-lg sm:text-xl lg:text-2xl font-bold sm:mx-2">o</span>
-                <a href="/location" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded inline-block">Recoger en tienda</a>
-            </div>
-        </div>
-    </div>
+<SectionContainer
+	id="PedirOnline"
+	classname="flex items-center justify-center w-full h-full flex-col px-4 sm:px-8 lg:px-16"
+>
+	<p
+		class="text-[#A78BFA] text-xs md:text-sm tracking-[0.18em] uppercase font-bold"
+	>
+		Bienvenido a la órbita del sabor
+	</p>
+	<h2
+		class="text-3xl md:text-4xl lg:text-5xl uppercase opacity-90 font-semibold"
+	>
+		Pizza que conquista el <span class="text-[#A78BFA]">universo</span>
+	</h2>
+	<p class="text-sm md:text-base lg:text-[17px] opacity-75 mt-2">
+		Elige una pizza lista para pedir o arma la tuya desde cero.
+	</p>
+	<div class="flex flex-col sm:flex-row gap-4 mt-4">
+		<Button
+			pathname="/choose-menu"
+			classname="flex items-center gap-2 backdrop-blur-md text-[#F2EDE4] font-medium text-sm px-7 h-12 rounded-md border border-white/30 cursor-pointer tracking-tight transition-all hover:border-[#818CF8] hover:text-[#818CF8] hover:-translate-y-px active:scale-95"
+		>
+			<Planet />
+			Combo estelar
+		</Button>
+		<Button
+			pathname="/choose-menu"
+			classname="flex items-center gap-2 backdrop-blur-md text-[#F2EDE4] font-medium text-sm px-7 h-12 rounded-md border border-white/30 cursor-pointer tracking-tight transition-all hover:border-[#818CF8] hover:text-[#818CF8] hover:-translate-y-px active:scale-95"
+		>
+			<Adjustments />
+			Armar combo
+		</Button>
+	</div>
 </SectionContainer>

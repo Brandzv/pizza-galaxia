@@ -1,0 +1,11 @@
+---
+interface Props {
+	pathname?: string;
+	classname?: string;
+}
+const { pathname, classname = "" } = Astro.props;
+---
+
+<a href={pathname} class={`${classname}`}>
+	<slot />
+</a>
