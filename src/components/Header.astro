@@ -18,7 +18,7 @@ const currentPath = Astro.url.pathname;
 				classname="h-8 w-auto"
 			/>
 			<h1
-				class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white"
+				class="self-center text-2xl font-semibold whitespace-nowrap text-white"
 			>
 				Pizza Galaxia
 			</h1>
@@ -27,7 +27,7 @@ const currentPath = Astro.url.pathname;
 			id="menu-toggle"
 			data-collapse-toggle="navbar-default"
 			type="button"
-			class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+			class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm rounded-lg md:hidden focus:outline-none focus:ring-2 text-gray-400 hover:bg-gray-700 focus:ring-gray-600"
 			aria-controls="navbar-default"
 			aria-expanded="false"
 		>
@@ -40,7 +40,7 @@ const currentPath = Astro.url.pathname;
 				<li>
 					<a
 						href="/"
-						class={`block py-2 px-3 rounded md:p-0 ${currentPath === "/" ? "text-blue-700 dark:text-blue-500" : "text-gray-900 hover:text-blue-700 dark:text-white dark:hover:text-blue-500"}`}
+						class={`block py-2 px-3 rounded md:p-0 ${currentPath === "/" ? "text-[#818CF8]" : " text-white hover:text-[#A78BFA]"}`}
 						aria-current={currentPath === "/" ? "page" : undefined}
 						>Inicio</a
 					>
@@ -48,7 +48,7 @@ const currentPath = Astro.url.pathname;
 				<li>
 					<a
 						href="/choose-menu"
-						class={`block py-2 px-3 rounded md:p-0 ${currentPath === "/choose-menu" ? "text-blue-700 dark:text-blue-500" : "text-gray-900 hover:text-blue-700 dark:text-white dark:hover:text-blue-500"}`}
+						class={`block py-2 px-3 rounded md:p-0 ${currentPath === "/choose-menu" ? "text-[#818CF8]" : "text-white hover:text-[#A78BFA]"}`}
 						aria-current={currentPath === "/choose-menu"
 							? "page"
 							: undefined}>Menú</a
@@ -57,7 +57,7 @@ const currentPath = Astro.url.pathname;
 				<li>
 					<a
 						href="/about"
-						class={`block py-2 px-3 rounded md:p-0 ${currentPath === "/about" ? "text-blue-700 dark:text-blue-500" : "text-gray-900 hover:text-blue-700 dark:text-white dark:hover:text-blue-500"}`}
+						class={`block py-2 px-3 rounded md:p-0 ${currentPath === "/about" ? " text-[#818CF8]" : " text-white hover:text-[#A78BFA]"}`}
 						aria-current={currentPath === "/about"
 							? "page"
 							: undefined}>Quiénes somos</a
@@ -66,7 +66,7 @@ const currentPath = Astro.url.pathname;
 				<li>
 					<a
 						href="/contact"
-						class={`block py-2 px-3 rounded md:p-0 ${currentPath === "/contact" ? "text-blue-700 dark:text-blue-500" : "text-gray-900 hover:text-blue-700 dark:text-white dark:hover:text-blue-500"}`}
+						class={`block py-2 px-3 rounded md:p-0 ${currentPath === "/contact" ? " text-[#818CF8]" : "  text-white hover:text-[#A78BFA]"}`}
 						aria-current={currentPath === "/contact"
 							? "page"
 							: undefined}>Contacto</a
@@ -76,7 +76,7 @@ const currentPath = Astro.url.pathname;
 					<a
 						href="/cart"
 						aria-label="Ir al carrito de compras"
-						class={`block py-2 px-3 rounded md:p-0 ${currentPath === "/cart" ? "text-blue-700 dark:text-blue-500" : "text-gray-900 hover:text-blue-700 dark:text-white dark:hover:text-blue-500"}`}
+						class={`block py-2 px-3 rounded md:p-0 ${currentPath === "/cart" ? " text-[#818CF8]" : "  text-white hover:text-[#A78BFA]"}`}
 						aria-current={currentPath === "/cart"
 							? "page"
 							: undefined}
