@@ -3,9 +3,189 @@ import SectionContainer from "@components/SectionContainer.astro";
 import Image from "@components/Image.astro";
 ---
 
-<SectionContainer id="MenuPizza" classname="flex flex-col items-center justify-center pt-8 pb-16 px-4 sm:px-8 lg:px-16">
-    <div class="flex flex-col space-y-4 w-full max-w-xl sm:max-w-2xl lg:max-w-3xl">
-        <Image imagePath="/src/assets/MenuCombos.webp" altText="Imagen del menu de combos" classname="w-full object-cover rounded-lg shadow-md" loading="lazy" />
-        <Image imagePath="/src/assets/MenuPizzas.webp" altText="Imagen del menu de pizzas" classname="w-full object-cover rounded-lg shadow-md" loading="lazy" />
-    </div>
+<SectionContainer
+	id="MenuPizza"
+	classname="flex flex-col items-center justify-center pt-8 pb-16 px-4 sm:px-8 lg:px-16"
+>
+	<div class="grid grid-cols-2 md:grid-cols-4 gap-3 w-full max-w-[1200px]">
+		<!-- Celda 1 — móvil full, desktop span 2 -->
+		<div
+			class="col-span-2 md:col-span-2 rounded-xl bg-neutral-900 border border-white/10 min-h-[200px] md:min-h-[210px] relative overflow-hidden"
+		>
+			<img
+				src="/BentoCombo1.webp"
+				alt="Imagen del Combo #1"
+				class="absolute inset-0 w-full h-full object-cover"
+			/>
+			<div
+				class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+			>
+			</div>
+			<div class="absolute bottom-0 left-0 p-4">
+				<p class="text-white font-bold text-lg leading-tight">
+					Combo #1
+				</p>
+				<p class="text-white/60 text-sm mt-0.5">
+					1 Pizza chica, 1 Orden de boneless o alitas, 2 Refrescos de
+					350ml
+				</p>
+				<p class="text-amber-400 font-semibold text-sm mt-1">$270.00</p>
+			</div>
+		</div>
+
+		<!-- Celda 2 — móvil span 1, desktop span 1 -->
+		<div
+			class="col-span-1 rounded-xl bg-neutral-900 border border-white/10 min-h-[160px] md:min-h-[210px] relative overflow-hidden"
+		>
+			<img
+				src="/BentoPizzaTresQuesos.webp"
+				alt="Imagen de la pizza de tres quesos"
+				class="absolute inset-0 w-full h-full object-cover"
+			/>
+			<div
+				class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+			>
+			</div>
+			<div class="absolute bottom-0 left-0 p-4">
+				<p class="text-white font-bold text-sm leading-tight">
+					Pizza de tres quesos
+				</p>
+				<p class="text-amber-400 font-semibold text-sm mt-1">$13.990</p>
+			</div>
+		</div>
+
+		<!-- Celda 3 — móvil span 1, desktop span 1 row-span 2 -->
+		<div
+			class="col-span-1 md:row-span-2 rounded-xl bg-neutral-900 border border-white/10 min-h-[160px] relative overflow-hidden"
+		>
+			<img
+				src="/BentoEntrantes.webp"
+				alt="Imagen de los entrantes"
+				class="absolute inset-0 w-full h-full object-cover"
+			/>
+			<div
+				class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+			>
+			</div>
+			<div class="absolute bottom-0 left-0 p-4">
+				<p class="text-white font-bold text-sm leading-tight">
+					Boneless, Alitas de pollo Papas fritas, Aros de cebolla
+				</p>
+				<p class="text-amber-400 font-semibold text-sm mt-1">
+					$100.00 · $100.00 · $45.00 · $70.00
+				</p>
+			</div>
+		</div>
+
+		<!-- Celda 4 — móvil full, desktop span 1 -->
+		<div
+			class="col-span-2 md:col-span-1 rounded-xl bg-neutral-900 border border-white/10 min-h-[180px] md:min-h-[170px] relative overflow-hidden"
+		>
+			<img
+				src="/BentoPizzaVegetariana.webp"
+				alt="Imagen de la pizza vegetariana"
+				class="absolute inset-0 w-full h-full object-cover"
+			/>
+			<div
+				class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+			>
+			</div>
+			<div class="absolute bottom-0 left-0 p-4">
+				<p class="text-white font-bold text-sm leading-tight">
+					Pizza vegetariana
+				</p>
+				<p class="text-amber-400 font-semibold text-sm mt-1">$13.490</p>
+			</div>
+		</div>
+
+		<!-- Celda 5 — móvil span 1, desktop span 2 -->
+		<div
+			class="col-span-1 md:col-span-2 rounded-xl bg-neutral-900 border border-white/10 min-h-[160px] md:min-h-[170px] relative overflow-hidden"
+		>
+			<img
+				src="/BentoCombo2.webp"
+				alt="Imagen del Combo #2"
+				class="absolute inset-0 w-full h-full object-cover"
+			/>
+			<div
+				class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+			>
+			</div>
+			<div class="absolute bottom-0 left-0 p-4">
+				<p class="text-white font-bold text-base leading-tight">
+					Combo #2
+				</p>
+				<p class="text-white/60 text-sm mt-0.5 hidden md:block">
+					2 Pizzas medianas, 2 Ordenes de papas fritas o aros, 1
+					Refresco de 2Lt
+				</p>
+				<p class="text-amber-400 font-semibold text-sm mt-1">$380.00</p>
+			</div>
+		</div>
+
+		<!-- Celda 6 — móvil span 1, desktop span 2 -->
+		<div
+			class="col-span-1 md:col-span-2 rounded-xl bg-neutral-900 border border-white/10 min-h-[160px] md:min-h-[170px] relative overflow-hidden"
+		>
+			<img
+				src="/BentoBebidas.webp"
+				alt="Imagen de las Bebidas"
+				class="absolute inset-0 w-full h-full object-cover"
+			/>
+			<div
+				class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+			>
+			</div>
+			<div class="absolute bottom-0 left-0 p-4">
+				<p class="text-white font-bold text-base leading-tight">
+					Refresco en lata, Refresco de 600ml, Refresco de sabores 2Lt
+				</p>
+				<p class="text-amber-400 font-semibold text-sm mt-1">
+					$35.00 · $50.00 · $70.00
+				</p>
+			</div>
+		</div>
+
+		<!-- Celda 7 — móvil span 1, desktop span 1 -->
+		<div
+			class="col-span-1 rounded-xl bg-neutral-900 border border-white/10 min-h-[160px] md:min-h-[170px] relative overflow-hidden"
+		>
+			<img
+				src="/BentoPizzaMargarita.webp"
+				alt="Imagen de la pizza margarita"
+				class="absolute inset-0 w-full h-full object-cover"
+			/>
+			<div
+				class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+			>
+			</div>
+			<div class="absolute bottom-0 left-0 p-4">
+				<p class="text-white font-bold text-sm leading-tight">
+					Pizza margarita
+				</p>
+				<p class="text-amber-400 font-semibold text-sm mt-1">$13.990</p>
+			</div>
+		</div>
+
+		<!-- Celda 8 — móvil span 1, desktop span 1 -->
+		<div
+			class="col-span-1 rounded-xl bg-neutral-900 border border-white/10 min-h-[160px] md:min-h-[170px] relative overflow-hidden"
+		>
+			<img
+				src="/BentoPizzaPepperoni.webp"
+				alt="Imagen de la pizza de pepperoni"
+				class="absolute inset-0 w-full h-full object-cover"
+			/>
+			<div
+				class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+			>
+			</div>
+			<div class="absolute bottom-0 left-0 p-4">
+				<p class="text-white font-bold text-sm leading-tight">
+					Pizza de pepperoni
+				</p>
+				<p class="text-amber-400 font-semibold text-sm mt-1">$11.990</p>
+			</div>
+		</div>
+	</div>
 </SectionContainer>
