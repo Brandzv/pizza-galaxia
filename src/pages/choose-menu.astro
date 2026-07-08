@@ -1,5 +1,7 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import Button from "@components/Button.astro";
+import CartIcon from "@icons/Cart.astro";
 import SectionContainer from "@components/SectionContainer.astro";
 import CardContainer from "@components/CardContainer.astro";
 import PriceContent from "@components/PriceContent.astro";
@@ -22,12 +24,13 @@ const location = await getIP();
 	description="Disfruta de las mejores pizzas hechas con ingredientes frescos y de calidad. En Pizza Galaxia, cada pizza es una delicia. Ven a probar nuestras especialidades en un ambiente acogedor o haz tu pedido en línea para disfrutar en casa. ¡La experiencia perfecta te espera!"
 >
 	<main>
-		<a
-			href="/cart"
-			class="fixed z-[1] bottom-4 right-4 md:bottom-6 md:right-6 bg-[#1850b9] text-white hover:bg-[#3B82F6] py-2 px-4 rounded-md transition-transform transform hover:scale-105"
+		<Button
+			pathname="/cart"
+			classname="fixed z-[1] bottom-4 right-4 md:bottom-6 md:right-6 inline-flex gap-2 items-center justify-center text-white bg-gradient-to-br from-[#A78BFA] to-[#818CF8] focus:ring-4 focus:ring-[#A78BFA]/40 hover:shadow-[0_0_30px_rgba(167,139,250,0.5)] font-medium leading-5 rounded-lg text-sm px-4 py-2.5 focus:outline-none transition"
 		>
-			Ir al carrito
-		</a>
+			<CartIcon />
+			Mi pedido
+		</Button>
 		<SectionContainer
 			id="MenuProductos"
 			classname="max-w-3xl mx-auto mt-20 md:mt-16 p-4"
@@ -46,27 +49,25 @@ const location = await getIP();
 			>
 				<!-- Card 1 -->
 				<CardContainer
-					imagePath="/src/assets/Combo1.webp"
+					imagePath="/src/assets/ProdCombo1.webp"
 					altText="Imagen del combo 1"
 					TypeOfLoader="eager"
 				>
-					<div class="flex flex-row justify-between">
-						<div class="flex flex-col">
-							<span class="text-xl font-bold">Combo 1</span>
-						</div>
+					<div class="flex flex-row justify-between items-center">
+						<span class="text-base font-bold">Combo 1</span>
 						<PriceContent isSelect={false} content="$270" />
 					</div>
 				</CardContainer>
 
 				<!-- Card 2 -->
 				<CardContainer
-					imagePath="/src/assets/Combo2.webp"
+					imagePath="/src/assets/ProdCombo2.webp"
 					altText="Imagen del combo 2"
 					TypeOfLoader="eager"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold">Combo 2</span>
+							<span class="text-base font-bold">Combo 2</span>
 						</div>
 						<PriceContent isSelect={false} content="$380" />
 					</div>
@@ -74,13 +75,13 @@ const location = await getIP();
 
 				<!-- Card 3 -->
 				<CardContainer
-					imagePath="/src/assets/Combo3.webp"
+					imagePath="/src/assets/ProdCombo3.webp"
 					altText="Imagen del combo 3"
 					TypeOfLoader="eager"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold">Combo 3</span>
+							<span class="text-base font-bold">Combo 3</span>
 						</div>
 						<PriceContent isSelect={false} content="$150" />
 					</div>
@@ -88,13 +89,13 @@ const location = await getIP();
 
 				<!-- Card 4 -->
 				<CardContainer
-					imagePath="/src/assets/Combo4.webp"
+					imagePath="/src/assets/ProdCombo4.webp"
 					altText="Imagen del combo 4"
 					TypeOfLoader="eager"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold">Combo 4</span>
+							<span class="text-base font-bold">Combo 4</span>
 						</div>
 						<PriceContent isSelect={false} content="$99" />
 					</div>
@@ -102,13 +103,13 @@ const location = await getIP();
 
 				<!-- Card 5 -->
 				<CardContainer
-					imagePath="/src/assets/Pizza3Quesos.webp"
+					imagePath="/src/assets/ProdPizza3Quesos.webp"
 					altText="Imagen de la pizza de 3 quesos"
 					TypeOfLoader="eager"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold">3 Quesos</span>
+							<span class="text-base font-bold">3 Quesos</span>
 						</div>
 						<PriceContent
 							isSelect={true}
@@ -124,13 +125,13 @@ const location = await getIP();
 
 				<!-- Card 6 -->
 				<CardContainer
-					imagePath="/src/assets/PizzaMargarita.webp"
+					imagePath="/src/assets/ProdPizzaMargarita.webp"
 					altText="Imagen de la pizza de margarita"
 					TypeOfLoader="eager"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold">Margarita</span>
+							<span class="text-base font-bold">Margarita</span>
 						</div>
 						<PriceContent
 							isSelect={true}
@@ -146,13 +147,13 @@ const location = await getIP();
 
 				<!-- Card 7 -->
 				<CardContainer
-					imagePath="/src/assets/PizzaPepperoni.webp"
+					imagePath="/src/assets/ProdPizzaPepperoni.webp"
 					altText="Imagen de la pizza de pepperoni"
 					TypeOfLoader="lazy"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold">Pepperoni</span>
+							<span class="text-base font-bold">Pepperoni</span>
 						</div>
 						<PriceContent
 							isSelect={true}
@@ -168,13 +169,13 @@ const location = await getIP();
 
 				<!-- Card 8 -->
 				<CardContainer
-					imagePath="/src/assets/PizzaVegetariana.webp"
+					imagePath="/src/assets/ProdPizzaVegetariana.webp"
 					altText="Imagen de la pizza vegetariana"
 					TypeOfLoader="lazy"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold">Vegetariana</span>
+							<span class="text-base font-bold">Vegetariana</span>
 						</div>
 						<PriceContent
 							isSelect={true}
@@ -190,13 +191,13 @@ const location = await getIP();
 
 				<!-- Card 9 -->
 				<CardContainer
-					imagePath="/src/assets/Boneless.webp"
+					imagePath="/src/assets/ProdBoneless.webp"
 					altText="Imagen de boneless"
 					TypeOfLoader="lazy"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold">Boneless</span>
+							<span class="text-base font-bold">Boneless</span>
 						</div>
 						<PriceContent isSelect={false} content={"$100"} />
 					</div>
@@ -204,13 +205,13 @@ const location = await getIP();
 
 				<!-- Card 10 -->
 				<CardContainer
-					imagePath="/src/assets/AlitasDePollo.webp"
+					imagePath="/src/assets/ProdAlitasDePollo.webp"
 					altText="Imagen de alitas de pollo"
 					TypeOfLoader="lazy"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold"
+							<span class="text-base font-bold"
 								>Alitas de Pollo</span
 							>
 						</div>
@@ -220,13 +221,13 @@ const location = await getIP();
 
 				<!-- Card 11 -->
 				<CardContainer
-					imagePath="/src/assets/PapasFritas.webp"
+					imagePath="/src/assets/ProdPapasFritas.webp"
 					altText="Imagen de papas a la francesa"
 					TypeOfLoader="lazy"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold"
+							<span class="text-base font-bold"
 								>Papas a la francesa</span
 							>
 						</div>
@@ -236,13 +237,13 @@ const location = await getIP();
 
 				<!-- Card 12 -->
 				<CardContainer
-					imagePath="/src/assets/ArosDeCebolla.webp"
+					imagePath="/src/assets/ProdArosDeCebolla.webp"
 					altText="Imagen de aros de cebolla"
 					TypeOfLoader="lazy"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold"
+							<span class="text-base font-bold"
 								>Aros de cebolla</span
 							>
 						</div>
@@ -252,13 +253,13 @@ const location = await getIP();
 
 				<!-- Card 13 -->
 				<CardContainer
-					imagePath="/src/assets/RefrescoEnLata.webp"
+					imagePath="/src/assets/ProdRefrescoEnLata.webp"
 					altText="Imagen de refresco en lata"
 					TypeOfLoader="lazy"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold"
+							<span class="text-base font-bold"
 								>Refresco en lata</span
 							>
 						</div>
@@ -268,13 +269,14 @@ const location = await getIP();
 
 				<!-- Card 14 -->
 				<CardContainer
-					imagePath="/src/assets/Refresco600ml.webp"
+					imagePath="/src/assets/ProdRefresco600ml.webp"
 					altText="Imagen de refresco 600ml"
 					TypeOfLoader="lazy"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold">Refresco 600ml</span
+							<span class="text-base font-bold"
+								>Refresco 600ml</span
 							>
 						</div>
 						<PriceContent isSelect={false} content={"$50"} />
@@ -283,13 +285,13 @@ const location = await getIP();
 
 				<!-- Card 15 -->
 				<CardContainer
-					imagePath="/src/assets/RefrescoVariosSabores.webp"
+					imagePath="/src/assets/ProdRefrescoVariosSabores.webp"
 					altText="Imagen de refresco en varios sabores"
 					TypeOfLoader="lazy"
 				>
 					<div class="flex flex-row justify-between">
 						<div class="flex flex-col">
-							<span class="text-xl font-bold"
+							<span class="text-base font-bold"
 								>Refresco d/sabores</span
 							>
 						</div>

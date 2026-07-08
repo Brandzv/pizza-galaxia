@@ -3,81 +3,119 @@ import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
 interface Props {
-    imagePath: string;
-    altText: string;
-    TypeOfLoader: "eager" | "lazy";
+	imagePath: string;
+	altText: string;
+	TypeOfLoader: "eager" | "lazy";
 }
 
 const { imagePath, altText, TypeOfLoader } = Astro.props;
 
-const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/*.{jpeg,jpg,png,gif,webp}");
-if (!images[imagePath]) throw new Error(`"${imagePath}" does not exist en glob: "src/assets/*.{jpeg,jpg,png,gif,webp}"`);
+const images = import.meta.glob<{ default: ImageMetadata }>(
+	"/src/assets/*.{jpeg,jpg,png,gif,webp}",
+);
+if (!images[imagePath])
+	throw new Error(
+		`"${imagePath}" does not exist en glob: "src/assets/*.{jpeg,jpg,png,gif,webp}"`,
+	);
 
 const uniqueId = crypto.randomUUID();
 ---
 
-<div class="w-60 h-80 bg-[#1F2937] p-3 flex flex-col gap-1 rounded-2xl" data-id={uniqueId}>
-    <Image id={`dynamic-image-${uniqueId}`} src={images[imagePath]()} alt={altText} loading={TypeOfLoader} class="dynamic-image h-48 bg-white w-full rounded-xl mx-auto" />
-    <div class="flex flex-col gap-4">
-        <slot />
-        <button id={`save-image-${uniqueId}`} class="save-image hover:bg-[#3B82F6] text-gray-50 bg-[#1850b9] py-2 rounded-md">Agregar al carrito</button>
-    </div>
+<div
+	class="bg-[#131118] shadow-[0_0_30px_rgba(167,139,250,0.12),0_0_60px_rgba(129,140,248,0.08)] block max-w-sm border border-[#111113] rounded-lg"
+	data-id={uniqueId}
+>
+	<Image
+		id={`dynamic-image-${uniqueId}`}
+		src={images[imagePath]()}
+		alt={altText}
+		loading={TypeOfLoader}
+		class="dynamic-image rounded-t-lg w-full h-48 object-cover"
+	/>
+	<div class="p-6 text-center flex flex-col gap-4">
+		<slot />
+		<button
+			id={`save-image-${uniqueId}`}
+			class="save-image inline-flex items-center justify-center text-white bg-gradient-to-br from-[#A78BFA] to-[#818CF8] focus:ring-4 focus:ring-[#A78BFA]/40 hover:shadow-[0_0_30px_rgba(167,139,250,0.5)] font-medium leading-5 rounded-lg text-sm px-4 py-2.5 focus:outline-none transition"
+		>
+			Agregar al carrito
+		</button>
+	</div>
 </div>
 
 <script>
-    interface SavedItem {
-        imagePath: string;
-        price: string;
-    }
+	interface SavedItem {
+		imagePath: string;
+		price: string;
+	}
 
-    document.addEventListener("DOMContentLoaded", () => {
-        const cards = document.querySelectorAll("[data-id]");
+	document.addEventListener("DOMContentLoaded", () => {
+		const cards = document.querySelectorAll("[data-id]");
 
-        cards.forEach((card) => {
-            const uniqueId = card.getAttribute("data-id");
-            const saveImageButton = document.querySelector<HTMLButtonElement>(`#save-image-${uniqueId}`);
-            const dynamicImage = document.querySelector<HTMLImageElement>(`#dynamic-image-${uniqueId}`);
+		cards.forEach((card) => {
+			const uniqueId = card.getAttribute("data-id");
+			const saveImageButton = document.querySelector<HTMLButtonElement>(
+				`#save-image-${uniqueId}`,
+			);
+			const dynamicImage = document.querySelector<HTMLImageElement>(
+				`#dynamic-image-${uniqueId}`,
+			);
 
-            // Busca el <select> y el <span>
-            const priceSelect = card.querySelector("select");
-            const priceSpan = card.querySelector("span.price"); // Selecciona el span que contenga la clase price
+			// Busca el <select> y el <span>
+			const priceSelect = card.querySelector("select");
+			const priceSpan = card.querySelector("span.price"); // Selecciona el span que contenga la clase price
 
-            if (saveImageButton && dynamicImage) {
-                saveImageButton.addEventListener("click", () => {
-                    const imagePath = dynamicImage.getAttribute("src");
+			if (saveImageButton && dynamicImage) {
+				saveImageButton.addEventListener("click", () => {
+					const imagePath = dynamicImage.getAttribute("src");
 
-                    // Verifica si hay un <select> o <span> y obtiene el valor
-                    let price: string | undefined;
-                    if (priceSelect) {
-                        price = priceSelect.value; // Obtiene el valor del <select>
-                        console.log("Precio obtenido del select:", price);
-                    } else if (priceSpan) {
-                        price = priceSpan.textContent?.trim(); // Obtiene el contenido del <span>
-                        console.log("Precio obtenido del span:", price);
-                    } else {
-                        console.error("No se encontró el select ni el span para obtener el precio.");
-                    }
+					// Verifica si hay un <select> o <span> y obtiene el valor
+					let price: string | undefined;
+					if (priceSelect) {
+						price = priceSelect.value; // Obtiene el valor del <select>
+						console.log("Precio obtenido del select:", price);
+					} else if (priceSpan) {
+						price = priceSpan.textContent?.trim(); // Obtiene el contenido del <span>
+						console.log("Precio obtenido del span:", price);
+					} else {
+						console.error(
+							"No se encontró el select ni el span para obtener el precio.",
+						);
+					}
 
-                    if (imagePath && price) {
-                        let savedItems: SavedItem[] = JSON.parse(localStorage.getItem("savedItems") || "[]");
+					if (imagePath && price) {
+						let savedItems: SavedItem[] = JSON.parse(
+							localStorage.getItem("savedItems") || "[]",
+						);
 
-                        const item: SavedItem = {
-                            imagePath,
-                            price,
-                        };
+						const item: SavedItem = {
+							imagePath,
+							price,
+						};
 
-                        if (!savedItems.find((i: SavedItem) => i.imagePath === imagePath)) {
-                            savedItems.push(item);
-                        }
+						if (
+							!savedItems.find(
+								(i: SavedItem) => i.imagePath === imagePath,
+							)
+						) {
+							savedItems.push(item);
+						}
 
-                        localStorage.setItem("savedItems", JSON.stringify(savedItems));
-                    } else {
-                        console.error("No se pudo obtener la ruta de la imagen o el precio.");
-                    }
-                });
-            } else {
-                console.error("No se pudo encontrar la imagen, el botón o el precio correspondiente.");
-            }
-        });
-    });
+						localStorage.setItem(
+							"savedItems",
+							JSON.stringify(savedItems),
+						);
+					} else {
+						console.error(
+							"No se pudo obtener la ruta de la imagen o el precio.",
+						);
+					}
+				});
+			} else {
+				console.error(
+					"No se pudo encontrar la imagen, el botón o el precio correspondiente.",
+				);
+			}
+		});
+	});
 </script>
