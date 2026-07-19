@@ -5,12 +5,15 @@ import Vision from "@components/Vision.astro";
 import Values from "@components/Values.astro";
 ---
 
-<Layout title="Quienes somos" description="Disfruta de las mejores pizzas hechas con ingredientes frescos y de calidad. En Pizza Galaxia, cada pizza es una delicia. Ven a probar nuestras especialidades en un ambiente acogedor o haz tu pedido en línea para disfrutar en casa. ¡La experiencia perfecta te espera!">
-    <main>
-        <div class="rounded-lg bg-[#1f2937]">
-            <Mission />
-            <Vision />
-            <Values />
-        </div>
-    </main>
+<Layout
+	title="Quienes somos"
+	description="Disfruta de las mejores pizzas hechas con ingredientes frescos y de calidad. En Pizza Galaxia, cada pizza es una delicia. Ven a probar nuestras especialidades en un ambiente acogedor o haz tu pedido en línea para disfrutar en casa. ¡La experiencia perfecta te espera!"
+>
+	<main>
+		<div class="flex gap-4 mt-28 mx-4 sm:mx-8 lg:mx-[77px]">
+			<Mission />
+			<Vision />
+		</div>
+		<Values />
+	</main>
 </Layout>

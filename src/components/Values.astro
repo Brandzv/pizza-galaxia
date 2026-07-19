@@ -1,41 +1,110 @@
 ---
 import SectionContainer from "@components/SectionContainer.astro";
+
+const stars = Array.from({ length: 60 }, () => ({
+	x: Math.random() * 100,
+	y: Math.random() * 100,
+	size: Math.random() * 1.5 + 0.5,
+	opacity: Math.random() * 0.6 + 0.3,
+}));
 ---
 
-<SectionContainer id="valores" classname="flex items-center justify-center px-4 pb-12 mt-8 md:mt-6 mx-4 sm:mx-8 lg:mx-16 mb-10">
-    <div class="relative w-full max-w-xl sm:max-w-2xl lg:max-w-3xl h-auto flex flex-col p-2 md:p-0">
-        <h2 class="my-3 text-2xl font-bold text-[#fff486] uppercase">Nuestros valores</h2>
-        <ul class="list-disc list-inside text-pretty space-y-3">
-            <li>
-                <p class="inline">
-                    <span class="text-[#fcfac3] font-medium">Calidad:</span>
-                    <span class="text-slate-100">Utilizamos solo ingredientes frescos y de primera para garantizar una pizza deliciosa en cada bocado.</span>
-                </p>
-            </li>
-            <li>
-                <p class="inline">
-                    <span class="text-[#fcfac3] font-medium">Innovación:</span>
-                    <span class="text-slate-100">Nos esforzamos por ser creativos en nuestro menú, explorando nuevas combinaciones y sabores.</span>
-                </p>
-            </li>
-            <li>
-                <p class="inline">
-                    <span class="text-[#fcfac3] font-medium">Servicio:</span>
-                    <span class="text-slate-100">Ofrecemos un servicio amigable, rápido y personalizado, tratando a cada cliente como parte de la familia.</span>
-                </p>
-            </li>
-            <li>
-                <p class="inline">
-                    <span class="text-[#fcfac3] font-medium">Compromiso:</span>
-                    <span class="text-slate-100">Estamos comprometidos con la sostenibilidad y la comunidad local, apoyando iniciativas que beneficien a nuestro entorno.</span>
-                </p>
-            </li>
-            <li>
-                <p class="inline">
-                    <span class="text-[#fcfac3] font-medium">Diversión:</span>
-                    <span class="text-slate-100">Queremos que cada visita a "Pizza Galaxia" sea una experiencia divertida y memorable.</span>
-                </p>
-            </li>
-        </ul>
-    </div>
+<SectionContainer
+	id="valores"
+	classname="flex items-center justify-center px-4 pb-12 mt-8 md:mt-6 mx-4 sm:mx-8 lg:mx-16 mb-10"
+>
+	<div class="relative w-full h-auto p-2 md:p-0">
+		<div class="relative overflow-hidden rounded-xl">
+			<div
+				class="absolute -top-16 -right-16 w-56 h-56 rounded-full
+              bg-[radial-gradient(circle_at_35%_35%,#8b7ff6,#241a4d_70%)]
+              shadow-[0_0_60px_rgba(139,92,246,0.4)]"
+			>
+			</div>
+
+			<div class="absolute inset-0">
+				{
+					stars.map((s) => (
+						<div
+							class="absolute rounded-full bg-white"
+							style={`left:${s.x}%; top:${s.y}%; width:${s.size}px; height:${s.size}px; opacity:${s.opacity}`}
+						/>
+					))
+				}
+			</div>
+
+			<div class="relative z-10 flex flex-col gap-3 overflow-x-auto p-4">
+				<h2
+					class="my-3 text-2xl text-center font-bold text-[#b09cff] uppercase"
+				>
+					Nuestros valores
+				</h2>
+				<ul class="flex space-x-3 text-center">
+					<li>
+						<p class="flex flex-col">
+							<span
+								class="text-[#fcfac3] text-lg font-medium uppercase"
+								>Calidad</span
+							>
+							<span class="text-slate-100 text-pretty"
+								>Utilizamos solo ingredientes frescos y de
+								primera para garantizar una pizza deliciosa en
+								cada bocado.</span
+							>
+						</p>
+					</li>
+					<li>
+						<p class="flex flex-col">
+							<span
+								class="text-[#fcfac3] text-lg font-medium uppercase"
+								>Innovación</span
+							>
+							<span class="text-slate-100 text-pretty"
+								>Nos esforzamos por ser creativos en nuestro
+								menú, explorando nuevas combinaciones y sabores.</span
+							>
+						</p>
+					</li>
+					<li>
+						<p class="flex flex-col">
+							<span
+								class="text-[#fcfac3] text-lg font-medium uppercase"
+								>Servicio</span
+							>
+							<span class="text-slate-100 text-pretty"
+								>Ofrecemos un servicio amigable, rápido y
+								personalizado, tratando a cada cliente como
+								parte de la familia.</span
+							>
+						</p>
+					</li>
+					<li>
+						<p class="flex flex-col">
+							<span
+								class="text-[#fcfac3] text-lg font-medium uppercase"
+								>Compromiso</span
+							>
+							<span class="text-slate-100 text-pretty"
+								>Estamos comprometidos con la sostenibilidad y
+								la comunidad local, apoyando iniciativas que
+								beneficien a nuestro entorno.</span
+							>
+						</p>
+					</li>
+					<li>
+						<p class="flex flex-col">
+							<span
+								class="text-[#fcfac3] text-lg font-medium uppercase"
+								>Diversión</span
+							>
+							<span class="text-slate-100 text-pretty"
+								>Queremos que cada visita a "Pizza Galaxia" sea
+								una experiencia divertida y memorable.</span
+							>
+						</p>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
 </SectionContainer>
