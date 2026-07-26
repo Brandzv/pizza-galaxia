@@ -1,16 +1,44 @@
 ---
 import SectionContainer from "@components/SectionContainer.astro";
+import Phone from "@icons/Phone.astro";
+import Location from "@icons/Location.astro";
+import Social from "@icons/Social.astro";
 ---
 
-<SectionContainer id="contact" classname="flex items-center justify-center pt-20 md:pt-16 px-4 sm:px-8 lg:px-16">
-    <div class="relative w-full max-w-xl sm:max-w-2xl lg:max-w-3xl h-auto bg-gray-800 flex flex-col items-center justify-center rounded-lg shadow-lg p-6 sm:p-8 lg:p-10">
-        <h5 class="mb-2 text-2xl font-bold text-[#fff486] uppercase">Pide a domicilio</h5>
-        <p class="text-pretty">
-            <span class="text-slate-100"> Disfruta de nuestras deliciosas pizzas desde la comodidad de tu hogar. Realiza tu pedido llamando al </span><span class="opacity-100 font-semibold">(55) 783-148-3173</span><span class="text-slate-100"> o visítanos en nuestra dirección:</span>
-        </p>
-        <p class="w-full text-pretty font-semibold mt-4">Fausto Vega #200, Col. Centro, Tuxpan, Veracruz</p>
-        <p class="text-pretty mt-4">
-            <span class="text-slate-100">Síguenos en nuestra página de Facebook </span><span class="opacity-100 font-semibold">pizzasgalaxia_tx</span><span class="text-slate-100"> para conocer nuestras promociones y novedades. ¡Te esperamos con los sabores más irresistibles!</span>
-        </p>
-    </div>
+<SectionContainer
+	id="contact"
+	classname="flex items-center justify-center pt-20 md:pt-16 px-4 sm:px-8 lg:px-16"
+>
+	<div
+		class="relative w-full max-w-xl sm:max-w-2xl lg:max-w-3xl h-auto flex flex-col items-center justify-center p-6 sm:p-8 lg:p-10 bg-neutral-500/[0.06] backdrop-blur-xl border border-white/[0.06] rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
+	>
+		<h5 class="mb-2 text-2xl font-bold text-[#fff486] uppercase">
+			Contacto
+		</h5>
+		<p class="text-pretty">
+			<span class="text-slate-100">
+				Disfruta de nuestras deliciosas pizzas desde la comodidad de tu
+				hogar.
+			</span>
+		</p>
+		<p class="flex w-full text-pretty font-semibold mt-10">
+			<span class="mr-2">
+				<Phone />
+			</span>
+			(55) 783-148-3173
+		</p>
+
+		<p class="flex w-full text-pretty font-semibold mt-10">
+			<span class="mr-2">
+				<Location />
+			</span>
+			Fausto Vega #200, Col. Centro, Tuxpan, Veracruz
+		</p>
+		<p class="flex w-full text-pretty font-semibold mt-10">
+			<span class="mr-2">
+				<Social />
+			</span>
+			pizzasgalaxia_tx
+		</p>
+	</div>
 </SectionContainer>
