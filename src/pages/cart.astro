@@ -3,89 +3,248 @@ import Layout from "@layouts/Layout.astro";
 import SectionContainer from "@components/SectionContainer.astro";
 ---
 
-<Layout title="Carrito de compras" description="Revisa los productos que has agregado a tu lista. Aquí puedes ver las imágenes guardadas y gestionar tus elecciones.">
-    <main class="flex-grow">
-        <SectionContainer id="CarritoCompras" classname="w-full max-w-[768px] mx-auto mt-20 p-4 md:mt-16 lg:mt-14">
-            <h1 class="text-2xl font-bold mb-4 text-center sm:text-left">Carrito</h1>
-            <div id="saved-images" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Aquí muestra los productos seleccionados -->
-            </div>
-            <div class="flex justify-center mt-4">
-                <button id="clear-storage" class="clear-storage hover:bg-[#3B82F6] text-gray-50 bg-[#1850b9] py-2 px-4 rounded-md transition duration-300 ease-in-out"> Confirmar </button>
-            </div>
-        </SectionContainer>
-    </main>
+<Layout
+	title="Carrito de compras"
+	description="Revisa los productos que has agregado a tu lista. Aquí puedes ver las imágenes guardadas y gestionar tus elecciones."
+>
+	<main class="flex-grow flex items-center min-h-screen py-20">
+		<SectionContainer
+			id="CarritoCompras"
+			classname="w-full max-w-[1200px] mx-auto px-4"
+		>
+			<div
+				class="relative overflow-hidden bg-neutral-500/[0.06] backdrop-blur-xl border border-white/[0.06] rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.5)] sm:p-10"
+			>
+				<div
+					class="pointer-events-none absolute inset-0 opacity-60"
+					id="starfield"
+				>
+				</div>
+
+				<header class="relative mb-8 flex items-baseline gap-3">
+					<h2
+						class="text-3xl font-bold tracking-tight text-white sm:text-4xl"
+					>
+						Carrito
+					</h2>
+				</header>
+
+				<div class="relative grid gap-8 md:grid-cols-[1fr_300px]">
+					<!-- Columna izquierda: items -->
+					<div id="saved-images" class="space-y-4"></div>
+
+					<!-- Columna derecha: resumen -->
+					<aside
+						class="h-full sticky top-24 self-start rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm"
+					>
+						<h3
+							class="mb-5 text-xs font-bold uppercase border-b border-white/10 pb-4 tracking-widest text-violet-300"
+						>
+							Resumen
+						</h3>
+
+						<div class="py-4">
+							<p
+								class="text-[11px] font-medium uppercase tracking-widest text-white/40"
+							>
+								Total
+							</p>
+							<p
+								class="mt-1 font-mono text-3xl font-bold text-white"
+								id="total-due"
+							>
+								$0.00
+							</p>
+						</div>
+
+						<button
+							id="clear-storage"
+							class="clear-storage group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-[0_8px_30px_-8px_rgba(129,140,248,0.6)] transition hover:shadow-[0_8px_40px_-6px_rgba(167,139,250,0.75)] active:scale-[0.98]"
+						>
+							Confirmar
+						</button>
+					</aside>
+				</div>
+			</div>
+		</SectionContainer>
+	</main>
 </Layout>
 
+<style>
+	#starfield {
+		background-image:
+			radial-gradient(
+				1px 1px at 20% 30%,
+				rgba(255, 255, 255, 0.5),
+				transparent
+			),
+			radial-gradient(
+				1px 1px at 70% 60%,
+				rgba(255, 255, 255, 0.4),
+				transparent
+			),
+			radial-gradient(
+				1.5px 1.5px at 40% 80%,
+				rgba(255, 255, 255, 0.3),
+				transparent
+			),
+			radial-gradient(
+				1px 1px at 90% 20%,
+				rgba(255, 255, 255, 0.35),
+				transparent
+			),
+			radial-gradient(
+				1px 1px at 15% 65%,
+				rgba(255, 255, 255, 0.3),
+				transparent
+			);
+		background-repeat: repeat;
+		background-size: 240px 240px;
+	}
+</style>
+
 <script>
-    interface SavedItem {
-        imagePath: string;
-        price: string;
-    }
+	interface SavedItem {
+		imagePath: string;
+		price: string;
+	}
 
-    function clearSavedImages() {
-        localStorage.removeItem("savedItems");
-        location.reload(); // Recargar la página para reflejar los cambios
-    }
+	function parsePrice(price: string): number {
+		const match = price.match(/\$\s*(\d+(?:\.\d+)?)/);
+		return match ? parseFloat(match[1]) : 0;
+	}
 
-    function deleteSavedItem(index: number) {
-        const savedItems: SavedItem[] = JSON.parse(localStorage.getItem("savedItems") || "[]");
-        savedItems.splice(index, 1); // Elimina el elemento en el índice proporcionado
-        localStorage.setItem("savedItems", JSON.stringify(savedItems));
-        location.reload(); // Recargar la página para reflejar los cambios
-    }
+	function updateSummary(items: SavedItem[]) {
+		const total = items.reduce(
+			(sum, item) => sum + parsePrice(item.price),
+			0,
+		);
+		const totalDueEl = document.getElementById("total-due");
+		if (totalDueEl) totalDueEl.textContent = `$${total.toFixed(2)}`;
+	}
 
-    document.addEventListener("DOMContentLoaded", () => {
-        const savedImagesContainer = document.getElementById("saved-images") as HTMLElement | null;
+	function clearSavedImages() {
+		localStorage.removeItem("savedItems");
+		location.reload();
+	}
 
-        if (!savedImagesContainer) {
-            console.error("No se encontró el contenedor de imágenes guardadas.");
-            return;
-        }
+	function deleteSavedItem(index: number) {
+		const savedItems: SavedItem[] = JSON.parse(
+			localStorage.getItem("savedItems") || "[]",
+		);
+		savedItems.splice(index, 1);
+		localStorage.setItem("savedItems", JSON.stringify(savedItems));
+		location.reload();
+	}
 
-        // Obtiene los elementos guardados en localStorage
-        const savedItems: SavedItem[] = JSON.parse(localStorage.getItem("savedItems") || "[]");
+	document.addEventListener("DOMContentLoaded", () => {
+		const savedImagesContainer = document.getElementById(
+			"saved-images",
+		) as HTMLElement | null;
 
-        if (savedItems.length > 0) {
-            savedItems.forEach(({ imagePath, price }: SavedItem, index: number) => {
-                const cardContainer = document.createElement("div");
-                cardContainer.classList.add("bg-[#1F2937]", "rounded-lg", "shadow-lg", "overflow-hidden", "flex", "flex-col", "items-center", "justify-between", "p-4");
+		if (!savedImagesContainer) {
+			console.error(
+				"No se encontró el contenedor de imágenes guardadas.",
+			);
+			return;
+		}
 
-                const imgElement = document.createElement("img");
-                imgElement.src = imagePath;
-                imgElement.alt = "Imagen del producto seleccionado";
-                imgElement.classList.add("w-[216px]", "h-52", "object-cover", "rounded-t-lg");
+		// Obtiene los datos guardados en localStorage
+		const savedItems: SavedItem[] = JSON.parse(
+			localStorage.getItem("savedItems") || "[]",
+		);
 
-                const infoContainer = document.createElement("div");
-                infoContainer.classList.add("flex", "flex-col", "md:flex-row", "items-center", "justify-between", "mt-4", "w-full");
+		if (savedItems.length > 0) {
+			savedItems.forEach(
+				({ imagePath, price }: SavedItem, index: number) => {
+					const cardContainer = document.createElement("div");
+					cardContainer.classList.add(
+						"flex",
+						"items-stretch",
+						"overflow-hidden",
+						"rounded-2xl",
+						"border",
+						"border-white/[0.06]",
+						"bg-neutral-500/[0.06]",
+						"backdrop-blur-xl",
+						"shadow-[0_4px_24px_rgba(0,0,0,0.5)]",
+						"transition-colors",
+						"hover:border-violet-400/30",
+					);
 
-                const priceElement = document.createElement("span");
-                priceElement.textContent = price;
-                priceElement.classList.add("text-lg", "font-semibold", "mb-2", "md:mb-0"); // Margen inferior para pantallas pequeñas
+					const imgElement = document.createElement("img");
+					imgElement.src = imagePath;
+					imgElement.alt = "Imagen del producto seleccionado";
+					imgElement.classList.add(
+						"block",
+						"w-28",
+						"sm:w-32",
+						"shrink-0",
+						"object-cover",
+					);
 
-                const deleteButton = document.createElement("button");
-                deleteButton.textContent = "Eliminar";
-                deleteButton.classList.add("px-4", "py-2", "bg-red-500", "text-white", "rounded", "md:ml-4"); // Margen izquierdo para pantallas medianas y mayores
-                deleteButton.addEventListener("click", () => deleteSavedItem(index));
+					const contentWrapper = document.createElement("div");
+					contentWrapper.classList.add(
+						"flex",
+						"flex-1",
+						"min-w-0",
+						"items-center",
+						"justify-between",
+						"gap-4",
+						"p-4",
+					);
 
-                infoContainer.appendChild(priceElement);
-                infoContainer.appendChild(deleteButton);
+					const infoContainer = document.createElement("div");
+					infoContainer.classList.add("flex-1", "min-w-0");
 
-                cardContainer.appendChild(imgElement);
-                cardContainer.appendChild(infoContainer); // Añadir infoContainer en lugar de priceElement y deleteButton directamente
-                savedImagesContainer.appendChild(cardContainer);
-            });
-        } else {
-            const noImagesMessage = document.createElement("p");
-            noImagesMessage.textContent = "No hay productos seleccionados.";
-            noImagesMessage.classList.add("text-white", "italic");
-            savedImagesContainer.appendChild(noImagesMessage);
-        }
+					const priceElement = document.createElement("span");
+					priceElement.textContent = price;
+					priceElement.classList.add(
+						"font-mono",
+						"text-lg",
+						"font-semibold",
+						"text-white",
+					);
 
-        // Añade el evento al botón
-        const clearButton = document.getElementById("clear-storage");
-        if (clearButton) {
-            clearButton.addEventListener("click", clearSavedImages);
-        }
-    });
+					infoContainer.appendChild(priceElement);
+
+					const deleteButton = document.createElement("button");
+					deleteButton.setAttribute(
+						"aria-label",
+						"Eliminar producto",
+					);
+					deleteButton.classList.add(
+						"text-white/30",
+						"transition",
+						"hover:text-red-400",
+						"shrink-0",
+					);
+					deleteButton.innerHTML =
+						'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z"/></svg>';
+					deleteButton.addEventListener("click", () =>
+						deleteSavedItem(index),
+					);
+
+					contentWrapper.appendChild(infoContainer);
+					contentWrapper.appendChild(deleteButton);
+
+					cardContainer.appendChild(imgElement);
+					cardContainer.appendChild(contentWrapper);
+					savedImagesContainer.appendChild(cardContainer);
+				},
+			);
+
+			updateSummary(savedItems);
+		} else {
+			const noImagesMessage = document.createElement("p");
+			noImagesMessage.textContent = "No hay productos seleccionados.";
+			noImagesMessage.classList.add("text-white/40", "italic", "text-sm");
+			savedImagesContainer.appendChild(noImagesMessage);
+		}
+
+		const clearButton = document.getElementById("clear-storage");
+		if (clearButton) {
+			clearButton.addEventListener("click", clearSavedImages);
+		}
+	});
 </script>
