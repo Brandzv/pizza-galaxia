@@ -61,7 +61,7 @@ import SectionContainer from "@components/SectionContainer.astro";
 							id="clear-storage"
 							class="clear-storage group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-[0_8px_30px_-8px_rgba(129,140,248,0.6)] transition hover:shadow-[0_8px_40px_-6px_rgba(167,139,250,0.75)] active:scale-[0.98]"
 						>
-							Confirmar
+							Comprar
 						</button>
 					</aside>
 				</div>
@@ -177,8 +177,11 @@ import SectionContainer from "@components/SectionContainer.astro";
 					imgElement.alt = "Imagen del producto seleccionado";
 					imgElement.classList.add(
 						"block",
-						"w-28",
+						"w-24",
 						"sm:w-32",
+						"h-20",
+						"sm:h-24",
+						"self-center",
 						"shrink-0",
 						"object-cover",
 					);
@@ -191,7 +194,8 @@ import SectionContainer from "@components/SectionContainer.astro";
 						"items-center",
 						"justify-between",
 						"gap-4",
-						"p-4",
+						"py-3",
+						"px-4",
 					);
 
 					const infoContainer = document.createElement("div");
@@ -220,7 +224,7 @@ import SectionContainer from "@components/SectionContainer.astro";
 						"shrink-0",
 					);
 					deleteButton.innerHTML =
-						'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z"/></svg>';
+						'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z"/></svg>';
 					deleteButton.addEventListener("click", () =>
 						deleteSavedItem(index),
 					);
