@@ -4,16 +4,16 @@
 
 ## Descripción
 
-Este proyecto es una página web interactiva que simula la compra de productos en una pizzería. Utiliza el almacenamiento local para guardar la ubicación ingresada y los productos seleccionados, para ser mostrados posteriormente.
+Este proyecto es una página web interactiva que simula la compra de productos en la página de una pizzería. Utiliza un API para localizar al usuario y usa el almacenamiento local para guardar los productos seleccionados, para ser mostrados posteriormente.
 
 ## ⚙️ Tecnologías Utilizadas
 
-[![NPM][npm-badge]][npm-url]
+[![PNPM][pnpm-badge]][pnpm-url]
 [![Astro][astro-badge]][astro-url]
 [![TailwindCSS][tailwind-badge]][tailwind-url]
 
-[npm-url]: https://www.npmjs.com/
-[npm-badge]: https://img.shields.io/badge/NPM-v10.8.2-orange?style=for-the-badge&logo=npm
+[pnpm-url]: https://pnpm.io/
+[pnpm-badge]: https://img.shields.io/badge/PNPM-v10.33.0-orange?style=for-the-badge&logo=pnpm
 [astro-url]: https://astro.build/
 [astro-badge]: https://img.shields.io/badge/Astro-v4.15.5-blue?style=for-the-badge&logo=astro
 [tailwind-url]: https://tailwindcss.com/
@@ -21,8 +21,8 @@ Este proyecto es una página web interactiva que simula la compra de productos e
 
 ## 📋 Prerrequisitos
 
--   Node.js (versión 20.18.0)
--   Npm (versión 10.8.2)
+-   Node.js (versión 22.19.0)
+-   Pnpm (versión 10.33.0)
 
 ## 🛠️ Instalación
 
@@ -36,13 +36,13 @@ cd pizza-galaxia
 2. Instala las dependencias
 
 ```
-npm install
+pnpm install
 ```
 
 3. Despliega el servidor en local
 
 ```
-npm run dev
+pnpm run dev
 ```
 
 El proyecto estará disponible en http://localhost:4321/
@@ -52,7 +52,8 @@ El proyecto estará disponible en http://localhost:4321/
 ```
 src/pages/
 ├── index.astro          // Ruta: /
-├── location.astro       // Ruta: /location
+├── menu.astro       // Ruta: /menu
+├── choose-combo.astro    // Ruta: /choose-combo
 ├── choose-menu.astro    // Ruta: /choose-menu
 ├── about.astro          // Ruta: /about
 ├── contact.astro        // Ruta: /contact
@@ -63,23 +64,17 @@ src/pages/
 
 #### Página principal (`/`)
 
--   Interfaz principal con dos botones con redirección a la página `/location`.
--   Sección con efecto parallax sobre imagen de una galaxia.
+-   Interfaz principal con dos botones con redirección a las páginas `/choose-combo` y `/choose-menu`.
 -   Menú ubicado al final de la página, mostrando las opciones disponibles con su precio.
 
-#### Ubicación (`/location`)
+#### Seleccionar productos (`/menu`, `/choose-combo`, `/choose-menu`)
 
--   Campo de entrada para que el usuario ingrese su ciudad.
--   Interfaz minimalista centrada en el ingreso de la ubicación.
-
-#### Seleccionar productos (`/choose-menu`)
-
--   Dirección ingresada por el usuario en la parte superior.
+-   Dirección obtenida medianre el API en la parte superior.
 -   Catálogo de productos presentado en cards, cada una mostrando:
     -   Imagen del producto.
     -   Nombre del producto.
     -   Precio.
-    -   Botón de "Comprar" para cada producto.
+    -   Botón de "Añadir al carrito" para cada producto.
 -   Botón flotante para acceder al carrito ubicado en la esquina inferior derecha.
 -   Diseño responsive que se adapta a diferentes tamaños de pantalla.
 
@@ -101,3 +96,4 @@ src/pages/
 
 -   Productos seleccionados en la página `/choose-menu`.
 -   Botón para eliminar productos no deseados.
+-   Botón para comprar los productos
